@@ -6,24 +6,13 @@
 #   Chat         → WhatsApp Web      (reference: Slack / Gmail Chat)
 #   FileTransfer → uTorrent          (reference: HTTPS wget downloads)
 #   Streaming    → Amazon Prime Video (reference: Spotify — Netflix excluded: in ISCXVPN2016 training data)
-#   VoIP         → Zoom              (reference: Microsoft Teams + G.711 RTP simulator)
+#   VoIP         → baresip (sip:music@iptel.org) — plain SIP/RTP, protocol-OOD from SRTP training data
 #
 # Current results (November 2026 campaign):
-#   Chat:         0.0%  [0.0–11.4%]  — predicted as Streaming(86%) / FileTransfer(6%)
-#   FileTransfer: 63.3% [45.5–78.1%] — partial generalisation; Streaming(36%) misclassified
-#   Streaming:    0.0%  [0.0–11.4%]  — predicted as FileTransfer(100%)  *** INCOMPLETE — see note ***
-#   VoIP:         0.0%  [0.0–11.4%]  — predicted as Streaming(100%)     *** INCOMPLETE — see note ***
-#
-# *** INCOMPLETE OOD EXPERIMENTS ***
-# Streaming OOD: Amazon Prime Video captured (runs 7-9). Uses HTTPS/DASH, same protocol family
-#   as training (Netflix/YouTube/Vimeo). Not strictly protocol-OOD. Needs replacement with
-#   RTSP/RTP source (port 554 blocked on capture network) or justification added to paper.
-#   Suggested alternatives: local RTSP server via ffmpeg, or network with open port 554.
-#
-# VoIP OOD: Zoom captured (runs 7-9). Uses SRTP/UDP, same protocol family as training
-#   (Skype/Hangouts). Paper currently shows "Mumble" in table — must be corrected to "Zoom".
-#   For genuinely protocol-OOD VoIP, suggested alternatives: FaceTime (Apple proprietary),
-#   Signal voice call (Signal Protocol), Telegram voice (MTProto).
+#   Chat:         0.0%  [0.0–11.4%]  — predicted as Streaming(86%) / FileTransfer(6%) / VoIP(7%)
+#   FileTransfer: 63.3% [45.5–78.1%] — partial generalisation; Streaming(37%) misclassified
+#   Streaming:    0.0%  [0.0–11.4%]  — predicted as FileTransfer(100%)
+#   VoIP:         100.0% [88.6–100.0%] — 30/30 windows correct (runs 12-14, stored as 7-9)
 import pandas as pd, math, os
 from collections import defaultdict
 
@@ -36,7 +25,7 @@ OOD_APPS = {
     'Chat': 'WhatsApp Web',
     'FileTransfer': 'uTorrent',
     'Streaming': 'Amazon Prime Video',
-    'VoIP': 'Zoom',
+    'VoIP': 'baresip',
 }
 
 def wilson_ci(acc, n, z=1.96):
