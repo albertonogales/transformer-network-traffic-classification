@@ -7,7 +7,7 @@
 #   Chat         → Slack (confirmed from TLS/DNS analysis of captures)
 #   Email        → Thunderbird (IMAP/SMTPS, attachments ≥5 MB)
 #   FileTransfer → HTTPS wget downloads (large file transfers)
-#   Streaming    → Spotify (audio streaming) — runs 1-3
+#   Streaming    → Amazon Prime Video — runs 7-9
 #   VoIP         → G.711 RTP simulator (rtp_simulate.py) + Microsoft Teams
 #
 # Protocol (declared before capture):
@@ -31,7 +31,7 @@ FILTERS = {
     'Chat':         lambda d: d[(d['class']=='Chat')         & (d['run'].isin([1,2,3]))],
     'Email':        lambda d: d[(d['class']=='Email')        & (d['run'].isin([1,2,3]))],
     'FileTransfer': lambda d: d[(d['class']=='FileTransfer') & (d['run'].isin([1,2,3]))],
-    'Streaming':    lambda d: d[(d['class']=='Streaming')    & (d['run'].isin([1,2,3]))],
+    'Streaming':    lambda d: d[(d['class']=='Streaming')    & (d['run'].isin([7,8,9]))],
     'VoIP':         lambda d: d[(d['class']=='VoIP')         & (d['run'].isin([1,2,3]))],
 }
 
