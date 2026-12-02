@@ -1,3 +1,6 @@
+> **Note:** This file contains internal working notes from the revision process.
+> The authoritative reproduction guide is [`revision_IJIS/EXPERIMENTS.md`](revision_IJIS/EXPERIMENTS.md).
+
 # Repository — IJIS Revision Notes
 # From Packets to Tokens: A Transformer Framework for Real-Time Network Traffic Classification
 
